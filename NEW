@@ -1,38 +1,9 @@
-let
-    LengthValue = try Number.From([Length]) otherwise null,
-    WidthValue = try Number.From([Width]) otherwise null,
-    ThicknessValue = try Number.From([Thickness]) otherwise null,
 
-    MaterialName =
-        if [Material] = null then
-            ""
-        else
-            Text.Lower(Text.Trim(Text.From([Material]))),
 
-    Density =
-        if Text.Contains(MaterialName, "steel") then
-            7.85
-        else if Text.Contains(MaterialName, "aluminium")
-            or Text.Contains(MaterialName, "aluminum") then
-            2.7
-        else
-            null,
 
-    MirrorValue =
-        if [#"Y0 Cut"] = null then
-            ""
-        else
-            Text.Lower(Text.Trim(Text.From([#"Y0 Cut"]))),
-
-    Multiplier =
-        if MirrorValue = "yes" then 2 else 1
-
-in
-    if LengthValue = null
-        or WidthValue = null
-        or ThicknessValue = null
-        or Density = null then
-        null
-    else
-        LengthValue * WidthValue * ThicknessValue
-        * Density / 1000000 * Multiplier
+if [#"Blank Weight [kg]"] <> null
+    and [#"Finish Weight [kg]"] <> null
+then
+    [#"Blank Weight [kg]"] - [#"Finish Weight [kg]"]
+else
+    null
