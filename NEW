@@ -1,17 +1,10 @@
-Dimension Data Status =
-IF(
-    NOT ISBLANK('source'[Length])
-        && NOT ISBLANK('source'[Width])
-        && NOT ISBLANK('source'[Thickness]),
-    "Complete Dimensions",
-    "Incomplete Dimensions"
-)
-
 Delta Status =
-SWITCH(
-    TRUE(),
-    ISBLANK('source'[Delta [kg]]]), "Missing Data",
-    'source'[Delta [kg]]] < 0, "Negative Delta",
-    'source'[Delta [kg]]] = 0, "Zero Delta",
-    "Positive Delta"
-)
+VAR DeltaValue = 'source'[Delta [kg]]]
+RETURN
+    SWITCH(
+        TRUE(),
+        ISBLANK(DeltaValue), "Missing Data",
+        DeltaValue < 0, "Negative Delta",
+        DeltaValue = 0, "Zero Delta",
+        "Positive Delta"
+    )
